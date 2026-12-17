@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>My To-Do App</h1>
+            <p>Manage your daily tasks efficiently</p>
+        </header>
+
+        <section class="task-form">
+            <h2>Add New Task</h2>
+
+            <input type="text" id="taskInput"
+                   placeholder="Enter your task">
+
+            <select id="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <input type="date" id="dueDate">
+
+            <button id="addBtn" onclick="addTask()">
+                Add Task
+            </button>
+        </section>
+
+        <section class="task-section">
+            <h2>My Tasks</h2>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search tasks..."
+                   oninput="displayTasks()">
+
+            <div class="filters">
+                <button onclick="setFilter('All')">All</button>
+                <button onclick="setFilter('Pending')">Pending</button>
+                <button onclick="setFilter('Completed')">Completed</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
